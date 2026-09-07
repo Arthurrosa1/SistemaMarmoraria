@@ -110,7 +110,7 @@ function Pedidos() {
       <Sidebar />
 
       <div className="dashboard-content">
-        <Header />
+        <Header title="Pedidos" />
 
         <div className="page-toolbar">
           <div className="search-box">

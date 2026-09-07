@@ -38,6 +38,17 @@ function mesAtualAbrev() {
   return meses[new Date().getMonth()];
 }
 
+const tooltipStyle = {
+  contentStyle: {
+    background: "#171922",
+    border: "1px solid rgba(255,255,255,0.08)",
+    borderRadius: 12,
+    color: "#f2f1ec",
+  },
+  labelStyle: { color: "#9a9ba8" },
+  itemStyle: { color: "#f2f1ec" },
+};
+
 function NovoGastoForm({ onClose }) {
   const { pedidos, addGasto } = useData();
   const [titulo, setTitulo] = useState("");
@@ -217,7 +228,7 @@ function Financeiro() {
       <Sidebar />
 
       <div className="dashboard-content">
-        <Header />
+        <Header title="Financeiro" />
 
         <div className="stats-row">
           <StatCard title="Total recebido" value={formatMoney(totalRecebido)} subtitle="Soma dos pedidos" tone="green" />
@@ -236,17 +247,17 @@ function Financeiro() {
           <h3>Receita x Despesa por mês</h3>
           <ResponsiveContainer width="100%" height={260}>
             <ComposedChart data={dadosGrafico} margin={{ left: -20, top: 10 }}>
-              <XAxis dataKey="mes" tick={{ fontSize: 12, fill: "#6b7280" }} axisLine={false} tickLine={false} />
+              <XAxis dataKey="mes" tick={{ fontSize: 12, fill: "#9a9ba8" }} axisLine={false} tickLine={false} />
               <YAxis
-                tick={{ fontSize: 12, fill: "#6b7280" }}
+                tick={{ fontSize: 12, fill: "#9a9ba8" }}
                 axisLine={false}
                 tickLine={false}
                 tickFormatter={(v) => `R$${Math.round(v / 1000)}k`}
               />
-              <Tooltip formatter={(v) => formatMoney(v)} />
-              <Legend />
-              <Bar dataKey="despesa" name="Despesa" fill="#f59e0b" radius={[6, 6, 0, 0]} barSize={26} />
-              <Line type="monotone" dataKey="receita" name="Receita" stroke="#2563eb" strokeWidth={2} dot={{ r: 3 }} />
+              <Tooltip formatter={(v) => formatMoney(v)} {...tooltipStyle} />
+              <Legend wrapperStyle={{ color: "#9a9ba8", fontSize: 12 }} />
+              <Bar dataKey="despesa" name="Despesa" fill="#f5a524" radius={[6, 6, 0, 0]} barSize={26} />
+              <Line type="monotone" dataKey="receita" name="Receita" stroke="#38bdf8" strokeWidth={2} dot={{ r: 3 }} />
             </ComposedChart>
           </ResponsiveContainer>
         </div>
@@ -297,7 +308,7 @@ function Financeiro() {
                 <tr key={g.id}>
                   <td>{g.titulo}</td>
                   <td>
-                    <span className="badge-categoria" style={{ background: `${getCategoriaCor(g.categoria)}1a`, color: getCategoriaCor(g.categoria) }}>
+                    <span className="badge-categoria" style={{ background: `${getCategoriaCor(g.categoria)}26`, color: getCategoriaCor(g.categoria) }}>
                       {g.categoria}
                     </span>
                   </td>
@@ -312,14 +323,14 @@ function Financeiro() {
                     ) : g.notaFiscal ? (
                       <span className="nfe-link"><FaFileInvoice /> Informada</span>
                     ) : (
-                      <span style={{ color: "#9ca3af" }}>—</span>
+                      <span style={{ color: "var(--ash-dim)" }}>—</span>
                     )}
                   </td>
                 </tr>
               ))}
               {gastosFiltrados.length === 0 && (
                 <tr>
-                  <td colSpan={6} style={{ textAlign: "center", color: "#9ca3af", padding: 24 }}>
+                  <td colSpan={6} style={{ textAlign: "center", color: "var(--ash-dim)", padding: 24 }}>
                     Nenhum gasto encontrado.
                   </td>
                 </tr>

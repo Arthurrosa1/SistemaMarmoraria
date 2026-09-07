@@ -35,6 +35,17 @@ function formatMoney(valor) {
   return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
 
+const tooltipStyle = {
+  contentStyle: {
+    background: "#171922",
+    border: "1px solid rgba(255,255,255,0.08)",
+    borderRadius: 12,
+    color: "#f2f1ec",
+  },
+  labelStyle: { color: "#9a9ba8" },
+  itemStyle: { color: "#f2f1ec" },
+};
+
 function Dashboard() {
   const { pedidos } = useData();
   const pedidosRecentes = pedidos.slice(0, 5);
@@ -84,19 +95,19 @@ function Dashboard() {
               <AreaChart data={faturamentoTrend} margin={{ left: -20, top: 10 }}>
                 <defs>
                   <linearGradient id="corFaturamento" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#2563eb" stopOpacity={0.35} />
-                    <stop offset="100%" stopColor="#2563eb" stopOpacity={0} />
+                    <stop offset="0%" stopColor="#8b5cf6" stopOpacity={0.4} />
+                    <stop offset="100%" stopColor="#8b5cf6" stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <XAxis dataKey="mes" tick={{ fontSize: 12, fill: "#6b7280" }} axisLine={false} tickLine={false} />
+                <XAxis dataKey="mes" tick={{ fontSize: 12, fill: "#9a9ba8" }} axisLine={false} tickLine={false} />
                 <YAxis
-                  tick={{ fontSize: 12, fill: "#6b7280" }}
+                  tick={{ fontSize: 12, fill: "#9a9ba8" }}
                   axisLine={false}
                   tickLine={false}
                   tickFormatter={(v) => `R$${Math.round(v / 1000)}k`}
                 />
-                <Tooltip formatter={(v) => formatMoney(v)} />
-                <Area type="monotone" dataKey="valor" stroke="#2563eb" strokeWidth={2} fill="url(#corFaturamento)" />
+                <Tooltip formatter={(v) => formatMoney(v)} {...tooltipStyle} />
+                <Area type="monotone" dataKey="valor" stroke="#8b5cf6" strokeWidth={2} fill="url(#corFaturamento)" />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -112,12 +123,13 @@ function Dashboard() {
                   innerRadius={45}
                   outerRadius={75}
                   paddingAngle={3}
+                  stroke="#171922"
                 >
                   {materiaisPorCategoria.map((entry) => (
                     <Cell key={entry.categoria} fill={entry.cor} />
                   ))}
                 </Pie>
-                <Tooltip />
+                <Tooltip {...tooltipStyle} />
               </PieChart>
             </ResponsiveContainer>
             <div className="legenda">

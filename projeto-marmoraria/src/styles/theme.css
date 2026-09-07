@@ -1,0 +1,54 @@
+/*
+  Marmorix — tokens de design (modo escuro)
+  Paleta inspirada em pedras polidas: fundo grafite/granito escuro,
+  superfícies em "ardósia", texto em tom marfim/travertino e dois
+  acentos que já existiam na marca (roxo/quartzo e ciano) tirados
+  do próprio favicon do sistema.
+*/
+
+:root {
+  /* Superfícies — do fundo mais escuro ao mais claro */
+  --stone-950: #0a0b0f;   /* fundo geral da aplicação */
+  --stone-900: #121319;   /* sidebar / header */
+  --stone-850: #171922;   /* painéis, cards, inputs de páginas */
+  --stone-800: #1e202b;   /* inputs, hover, superfícies elevadas */
+
+  --stone-border: rgba(255, 255, 255, 0.08);
+  --stone-border-strong: rgba(255, 255, 255, 0.16);
+
+  /* Texto */
+  --ivory: #f2f1ec;       /* texto principal — tom marfim, não branco puro */
+  --ash: #9a9ba8;         /* texto secundário */
+  --ash-dim: #6b6d7a;     /* texto terciário / placeholder */
+
+  /* Acentos da marca */
+  --quartz: #8b5cf6;
+  --quartz-strong: #7c3aed;
+  --quartz-soft: rgba(139, 92, 246, 0.14);
+
+  --vein: #38bdf8;
+  --vein-soft: rgba(56, 189, 248, 0.14);
+
+  /* Semânticos */
+  --success: #22c55e;
+  --success-soft: rgba(34, 197, 94, 0.14);
+  --warning: #f5a524;
+  --warning-soft: rgba(245, 165, 36, 0.14);
+  --danger: #f2495c;
+  --danger-soft: rgba(242, 73, 92, 0.14);
+
+  /* Raios */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-xl: 22px;
+
+  /* Sombras e brilho (discretos — não o cinza genérico de card) */
+  --shadow-panel: 0 20px 45px rgba(0, 0, 0, 0.35);
+  --glow-quartz: 0 0 0 1px rgba(139, 92, 246, 0.4), 0 8px 22px rgba(139, 92, 246, 0.25);
+
+  /* Tipografia */
+  --font-display: "Manrope", "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+}

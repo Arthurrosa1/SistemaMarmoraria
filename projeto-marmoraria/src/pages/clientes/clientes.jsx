@@ -92,7 +92,7 @@ function Clientes() {
       <Sidebar />
 
       <div className="dashboard-content">
-        <Header />
+        <Header title="Clientes" />
 
         <div className="page-toolbar">
           <div className="search-box">
@@ -128,7 +128,7 @@ function Clientes() {
                 <tr key={c.id}>
                   <td>
                     <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                      <FaUserCircle style={{ fontSize: 20, color: "#9ca3af" }} />
+                      <FaUserCircle style={{ fontSize: 20, color: "var(--ash)" }} />
                       {c.nome}
                     </div>
                   </td>
@@ -140,7 +140,7 @@ function Clientes() {
               ))}
               {clientesFiltrados.length === 0 && (
                 <tr>
-                  <td colSpan={5} style={{ textAlign: "center", color: "#9ca3af", padding: 24 }}>
+                  <td colSpan={5} style={{ textAlign: "center", color: "var(--ash-dim)", padding: 24 }}>
                     Nenhum cliente encontrado.
                   </td>
                 </tr>

@@ -22,12 +22,14 @@ export const faturamentoTrend = [
   { mes: "Ago", valor: 52340 },
 ];
 
+// Cores ligadas ao material real: granito puxa para o roxo da marca,
+// mármore para um tom marfim, quartzo para o ciano "cristalino".
 export const materiaisPorCategoria = [
-  { categoria: "Granito", valor: 38, cor: "#2563eb" },
-  { categoria: "Mármore", valor: 27, cor: "#f59e0b" },
-  { categoria: "Quartzo", valor: 18, cor: "#10b981" },
-  { categoria: "Porcelanato", valor: 11, cor: "#a855f7" },
-  { categoria: "Ferragens", valor: 6, cor: "#ef4444" },
+  { categoria: "Granito", valor: 38, cor: "#8b5cf6" },
+  { categoria: "Mármore", valor: 27, cor: "#e8e6df" },
+  { categoria: "Quartzo", valor: 18, cor: "#38bdf8" },
+  { categoria: "Porcelanato", valor: 11, cor: "#f5a524" },
+  { categoria: "Ferragens", valor: 6, cor: "#94a3b8" },
 ];
 
 export const pedidosRecentes = [
@@ -48,17 +50,17 @@ export const clientesRecentes = [
 ];
 
 export const CATEGORIAS_GASTO = [
-  { nome: "Material", cor: "#2563eb" },
-  { nome: "Mão de obra", cor: "#7c3aed" },
+  { nome: "Material", cor: "#8b5cf6" },
+  { nome: "Mão de obra", cor: "#38bdf8" },
   { nome: "Água/Luz", cor: "#0ea5e9" },
-  { nome: "IPTU", cor: "#f59e0b" },
-  { nome: "Combustível", cor: "#ef4444" },
-  { nome: "Aluguel", cor: "#059669" },
-  { nome: "Outros", cor: "#6b7280" },
+  { nome: "IPTU", cor: "#f5a524" },
+  { nome: "Combustível", cor: "#f2495c" },
+  { nome: "Aluguel", cor: "#22c55e" },
+  { nome: "Outros", cor: "#94a3b8" },
 ];
 
 export function getCategoriaCor(categoria) {
-  return CATEGORIAS_GASTO.find((c) => c.nome === categoria)?.cor || "#6b7280";
+  return CATEGORIAS_GASTO.find((c) => c.nome === categoria)?.cor || "#94a3b8";
 }
 
 export const gastosIniciais = [

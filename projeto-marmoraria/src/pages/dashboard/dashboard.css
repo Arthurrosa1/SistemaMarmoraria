@@ -1,12 +1,12 @@
 .dashboard {
   display: flex;
   min-height: 100vh;
-  background: #f5f7fb;
+  background: var(--stone-950);
 }
 
 .dashboard-content {
   flex: 1;
-  padding: 30px;
+  padding: 32px 36px;
   min-width: 0;
 }
 
@@ -25,31 +25,31 @@
 }
 
 .panel {
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 16px;
-  padding: 22px;
+  background: var(--stone-850);
+  border: 1px solid var(--stone-border);
+  border-radius: var(--r-xl);
+  padding: 24px;
 }
 
 .panel h3 {
   font-size: 15px;
-  color: #111827;
-  margin-bottom: 10px;
+  color: var(--ivory);
+  margin-bottom: 14px;
 }
 
 .panel-categorias .legenda {
   display: flex;
   flex-wrap: wrap;
   gap: 10px 16px;
-  margin-top: 8px;
+  margin-top: 10px;
 }
 
 .legenda-item {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   font-size: 12px;
-  color: #4b5563;
+  color: var(--ash);
 }
 
 .legenda-item .dot {
@@ -72,40 +72,66 @@
 
 .panel-tabela th {
   text-align: left;
-  color: #6b7280;
+  color: var(--ash);
   font-weight: 600;
-  padding: 10px 12px;
-  border-bottom: 1px solid #e5e7eb;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--stone-border);
   white-space: nowrap;
 }
 
 .panel-tabela td {
-  padding: 12px;
-  border-bottom: 1px solid #f1f2f4;
-  color: #1f2937;
+  padding: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  color: var(--ivory);
   white-space: nowrap;
 }
 
+.panel-tabela tbody tr {
+  transition: background .15s ease;
+}
+
+.panel-tabela tbody tr:hover {
+  background: rgba(255, 255, 255, 0.025);
+}
+
 .panel-tabela .mono {
-  font-family: monospace;
-  color: #6b7280;
+  font-family: var(--font-mono);
+  color: var(--ash);
+  letter-spacing: 0.02em;
 }
 
 .badge {
-  padding: 4px 10px;
+  padding: 5px 12px;
   border-radius: 20px;
   font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
 }
 
-.badge-gray { background: #f3f4f6; color: #4b5563; }
-.badge-amber { background: #fffbeb; color: #d97706; }
-.badge-blue { background: #eff6ff; color: #2563eb; }
-.badge-green { background: #ecfdf5; color: #059669; }
+.badge-gray { background: var(--stone-800); color: var(--ash); }
+.badge-amber { background: var(--warning-soft); color: var(--warning); }
+.badge-blue { background: var(--vein-soft); color: var(--vein); }
+.badge-green { background: var(--success-soft); color: var(--success); }
 
 @media (max-width: 900px) {
   .charts-row {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-content {
+    padding: 20px 16px;
+  }
+
+  .stats-row {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .panel {
+    padding: 18px;
+    border-radius: var(--r-lg);
   }
 }

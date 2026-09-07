@@ -1,23 +1,29 @@
 .stat-card {
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 16px;
-  padding: 20px;
+  background: var(--stone-850);
+  border: 1px solid var(--stone-border);
+  border-radius: var(--r-xl);
+  padding: 22px;
   flex: 1;
   min-width: 200px;
+  transition: border-color .2s ease, transform .2s ease;
+}
+
+.stat-card:hover {
+  border-color: var(--stone-border-strong);
+  transform: translateY(-2px);
 }
 
 .stat-card-top {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .stat-card-icon {
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -25,35 +31,42 @@
 }
 
 .stat-card-title {
-  color: #6b7280;
+  color: var(--ash);
   font-size: 13px;
   font-weight: 500;
 }
 
 .stat-card h1 {
-  font-size: 28px;
-  color: #111827;
-  margin-bottom: 8px;
+  font-size: 29px;
+  color: var(--ivory);
+  margin-bottom: 10px;
+  font-variant-numeric: tabular-nums;
 }
 
 .stat-card-sub {
   font-size: 12px;
   font-weight: 600;
-  padding: 3px 9px;
+  padding: 4px 10px;
   border-radius: 20px;
 }
 
 .stat-card-sub.up {
-  color: #059669;
-  background: #ecfdf5;
+  color: var(--success);
+  background: var(--success-soft);
 }
 
 .stat-card-sub.down {
-  color: #dc2626;
-  background: #fef2f2;
+  color: var(--danger);
+  background: var(--danger-soft);
 }
 
-.tone-blue .stat-card-icon { background: #eff6ff; color: #2563eb; }
-.tone-green .stat-card-icon { background: #ecfdf5; color: #059669; }
-.tone-amber .stat-card-icon { background: #fffbeb; color: #d97706; }
-.tone-purple .stat-card-icon { background: #f5f3ff; color: #7c3aed; }
+.tone-blue .stat-card-icon { background: var(--vein-soft); color: var(--vein); }
+.tone-green .stat-card-icon { background: var(--success-soft); color: var(--success); }
+.tone-amber .stat-card-icon { background: var(--warning-soft); color: var(--warning); }
+.tone-purple .stat-card-icon { background: var(--quartz-soft); color: var(--quartz); }
+
+@media (max-width: 480px) {
+  .stat-card {
+    min-width: 100%;
+  }
+}

@@ -1,10 +1,13 @@
 import AppRoutes from "./routes/appRoutes";
 import { DataProvider } from "./data/DataContext";
+import { SidebarProvider } from "./context/SidebarContext";
 
 function App() {
   return (
     <DataProvider>
-      <AppRoutes />
+      <SidebarProvider>
+        <AppRoutes />
+      </SidebarProvider>
     </DataProvider>
   );
 }

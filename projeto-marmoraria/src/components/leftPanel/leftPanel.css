@@ -1,7 +1,15 @@
 .left-panel {
     width: 50%;
-    background-image: url("../../assets/login2.png");
+    background-image:
+        linear-gradient(160deg, rgba(10, 11, 15, 0.15) 0%, rgba(10, 11, 15, 0.85) 100%),
+        url("../../assets/login2.png");
     background-size: cover;
     background-position: left;
     position: relative;
+}
+
+@media (max-width: 860px) {
+    .left-panel {
+        display: none;
+    }
 }

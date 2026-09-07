@@ -1,10 +1,10 @@
 .filtro-categoria {
-  border: 1px solid #d1d5db;
-  border-radius: 10px;
-  padding: 10px 14px;
+  border: 1px solid var(--stone-border);
+  border-radius: var(--r-md);
+  padding: 11px 16px;
   font-size: 14px;
-  color: #374151;
-  background: #ffffff;
+  color: var(--ivory);
+  background: var(--stone-850);
 }
 
 .badge-categoria {
@@ -19,7 +19,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #2563eb;
+  color: var(--vein);
   font-size: 13px;
   text-decoration: none;
 }
@@ -35,18 +35,20 @@
 }
 
 .form-field textarea {
-  border: 1px solid #d1d5db;
-  border-radius: 8px;
+  border: 1px solid var(--stone-border);
+  border-radius: var(--r-sm);
   padding: 10px 12px;
   font-size: 14px;
   outline: none;
-  color: #111827;
+  color: var(--ivory);
+  background: var(--stone-800);
   font-family: inherit;
   resize: vertical;
+  transition: border-color .2s ease;
 }
 
 .form-field textarea:focus {
-  border-color: #2563eb;
+  border-color: var(--quartz);
 }
 
 .anexo-preview {
@@ -54,6 +56,12 @@
   align-items: center;
   gap: 6px;
   font-size: 12px;
-  color: #4b5563;
+  color: var(--ash);
   margin-top: 4px;
+}
+
+@media (max-width: 480px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
 }

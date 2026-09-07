@@ -8,8 +8,11 @@ import {
   FaBars
 } from "react-icons/fa";
 
-function Header() {
+import { useSidebar } from "../../context/SidebarContext";
 
+function Header({ title = "Dashboard" }) {
+
+  const { toggle } = useSidebar();
   const hoje = new Date();
 
   const saudacao = () => {
@@ -29,7 +32,12 @@ function Header() {
 
       <div className="header-left">
 
-        <button className="menu-button">
+        <button
+          className="menu-button"
+          type="button"
+          onClick={toggle}
+          aria-label="Abrir menu"
+        >
 
           <FaBars className="bars"/>
 
@@ -37,7 +45,7 @@ function Header() {
 
         <div>
 
-          <h2>Dashboard</h2>
+          <h2>{title}</h2>
 
           <span>
             {saudacao()}, Arthur 👋
@@ -64,7 +72,7 @@ function Header() {
 
       <div className="header-right">
 
-        <button>
+        <button type="button">
 
           <FaBell className="notification-icon"/>
 
@@ -72,7 +80,7 @@ function Header() {
 
         </button>
 
-        <button>
+        <button type="button">
 
           <FaCog className="config-icon"/>
 
