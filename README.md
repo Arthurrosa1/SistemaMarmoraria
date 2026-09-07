@@ -1,4 +1,4 @@
-# Sistema Marmoraria
+# Sistema Marmoraria 
 
 Sistema de gestão para marmorarias, com tela de login e dashboard administrativo. Projeto em desenvolvimento — atualmente cobre autenticação (tela) e a estrutura inicial do painel.
 
