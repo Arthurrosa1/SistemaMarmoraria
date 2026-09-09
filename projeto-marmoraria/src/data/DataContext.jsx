@@ -4,6 +4,8 @@ import {
   pedidosRecentes as pedidosIniciais,
   clientesRecentes as clientesIniciais,
   gastosIniciais,
+  estoqueInicial,
+  orcamentosIniciais,
 } from "./mockData";
 
 const DataContext = createContext(null);
@@ -32,6 +34,22 @@ function proximoIdGasto(gastos) {
   return `GS-${String(proximo).padStart(3, "0")}`;
 }
 
+function proximoIdEstoque(estoque) {
+  const numeros = estoque
+    .map((e) => parseInt(e.id.split("-").pop(), 10))
+    .filter((n) => !Number.isNaN(n));
+  const proximo = (numeros.length ? Math.max(...numeros) : 0) + 1;
+  return `EST-${String(proximo).padStart(3, "0")}`;
+}
+
+function proximoIdOrcamento(orcamentos) {
+  const numeros = orcamentos
+    .map((o) => parseInt(o.id.split("-").pop(), 10))
+    .filter((n) => !Number.isNaN(n));
+  const proximo = (numeros.length ? Math.max(...numeros) : 0) + 1;
+  return `OR-2026-${String(proximo).padStart(3, "0")}`;
+}
+
 function hojeFormatado() {
   return new Date().toLocaleDateString("pt-BR");
 }
@@ -40,6 +58,8 @@ export function DataProvider({ children }) {
   const [pedidos, setPedidos] = useState(pedidosIniciais);
   const [clientes, setClientes] = useState(clientesIniciais);
   const [gastos, setGastos] = useState(gastosIniciais);
+  const [estoque, setEstoque] = useState(estoqueInicial);
+  const [orcamentos, setOrcamentos] = useState(orcamentosIniciais);
 
   function addPedido({ cliente, material, valor, status }) {
     const novoPedido = {
@@ -95,8 +115,103 @@ export function DataProvider({ children }) {
     return novoGasto;
   }
 
+  function registrarMovimentacaoEstoque({ material, categoria, tipo, quantidade, localizacao }) {
+    const qtd = Number(quantidade) || 0;
+
+    setEstoque((atuais) => {
+      const existente = atuais.find(
+        (item) => item.material.trim().toLowerCase() === material.trim().toLowerCase()
+      );
+
+      if (existente) {
+        const novaQuantidade =
+          tipo === "Saída" ? existente.quantidade - qtd : existente.quantidade + qtd;
+
+        return atuais.map((item) =>
+          item.id === existente.id
+            ? {
+                ...item,
+                quantidade: Math.max(novaQuantidade, 0),
+                localizacao: localizacao || item.localizacao,
+                atualizadoEm: hojeFormatado(),
+              }
+            : item
+        );
+      }
+
+      const novoItem = {
+        id: proximoIdEstoque(atuais),
+        material,
+        categoria,
+        quantidade: tipo === "Saída" ? 0 : qtd,
+        minimo: 10,
+        localizacao: localizacao || "—",
+        atualizadoEm: hojeFormatado(),
+      };
+      return [novoItem, ...atuais];
+    });
+  }
+
+  function addOrcamento({ cliente, material, valorEstimado, validade }) {
+    const novoOrcamento = {
+      id: proximoIdOrcamento(orcamentos),
+      cliente,
+      material,
+      valorEstimado: Number(valorEstimado) || 0,
+      validade,
+      status: "Pendente",
+      data: hojeFormatado(),
+    };
+    setOrcamentos((atuais) => [novoOrcamento, ...atuais]);
+    return novoOrcamento;
+  }
+
+  function aprovarOrcamento(id) {
+    setOrcamentos((atuais) =>
+      atuais.map((o) => (o.id === id ? { ...o, status: "Aprovado" } : o))
+    );
+  }
+
+  function recusarOrcamento(id) {
+    setOrcamentos((atuais) =>
+      atuais.map((o) => (o.id === id ? { ...o, status: "Recusado" } : o))
+    );
+  }
+
+  function converterOrcamentoEmPedido(id) {
+    const orcamento = orcamentos.find((o) => o.id === id);
+    if (!orcamento) return;
+
+    addPedido({
+      cliente: orcamento.cliente,
+      material: orcamento.material,
+      valor: orcamento.valorEstimado,
+      status: "Orçamento",
+    });
+
+    setOrcamentos((atuais) =>
+      atuais.map((o) => (o.id === id ? { ...o, status: "Convertido" } : o))
+    );
+  }
+
   return (
-    <DataContext.Provider value={{ pedidos, clientes, gastos, addPedido, addCliente, addGasto }}>
+    <DataContext.Provider
+      value={{
+        pedidos,
+        clientes,
+        gastos,
+        estoque,
+        orcamentos,
+        addPedido,
+        addCliente,
+        addGasto,
+        registrarMovimentacaoEstoque,
+        addOrcamento,
+        aprovarOrcamento,
+        recusarOrcamento,
+        converterOrcamentoEmPedido,
+      }}
+    >
       {children}
     </DataContext.Provider>
   );

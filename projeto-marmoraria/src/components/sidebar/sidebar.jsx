@@ -4,10 +4,8 @@ import {
   FaHome,
   FaClipboardList,
   FaUsers,
-  FaBoxes,
   FaWarehouse,
-  FaIndustry,
-  FaTruck,
+  FaFileInvoiceDollar,
   FaDollarSign,
   FaChartLine,
   FaCog,
@@ -51,6 +49,11 @@ function Sidebar() {
             Dashboard
           </NavLink>
 
+          <NavLink to="/orcamentos" onClick={close}>
+            <FaFileInvoiceDollar />
+            Orçamentos
+          </NavLink>
+
           <NavLink to="/pedidos" onClick={close}>
             <FaClipboardList />
             Pedidos
@@ -61,24 +64,9 @@ function Sidebar() {
             Clientes
           </NavLink>
 
-          <NavLink to="/materiais" onClick={close}>
-            <FaBoxes />
-            Materiais
-          </NavLink>
-
           <NavLink to="/estoque" onClick={close}>
             <FaWarehouse />
             Estoque
-          </NavLink>
-
-          <NavLink to="/producao" onClick={close}>
-            <FaIndustry />
-            Produção
-          </NavLink>
-
-          <NavLink to="/instalacoes" onClick={close}>
-            <FaTruck />
-            Instalações
           </NavLink>
 
         </div>

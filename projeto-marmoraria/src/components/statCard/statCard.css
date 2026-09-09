@@ -64,6 +64,7 @@
 .tone-green .stat-card-icon { background: var(--success-soft); color: var(--success); }
 .tone-amber .stat-card-icon { background: var(--warning-soft); color: var(--warning); }
 .tone-purple .stat-card-icon { background: var(--quartz-soft); color: var(--quartz); }
+.tone-red .stat-card-icon { background: var(--danger-soft); color: var(--danger); }
 
 @media (max-width: 480px) {
   .stat-card {

@@ -63,6 +63,18 @@
   gap: 7px;
 }
 
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 480px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
 .form-field label {
   font-size: 13px;
   font-weight: 600;
