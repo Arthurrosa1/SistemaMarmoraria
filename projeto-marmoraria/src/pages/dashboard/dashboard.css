@@ -112,6 +112,7 @@
 .badge-amber { background: var(--warning-soft); color: var(--warning); }
 .badge-blue { background: var(--vein-soft); color: var(--vein); }
 .badge-green { background: var(--success-soft); color: var(--success); }
+.badge-red { background: var(--danger-soft); color: var(--danger); }
 
 @media (max-width: 900px) {
   .charts-row {

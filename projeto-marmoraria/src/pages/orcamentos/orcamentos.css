@@ -1,0 +1,34 @@
+.table-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-mini {
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: filter .15s ease;
+}
+
+.btn-mini:hover {
+  filter: brightness(1.15);
+}
+
+.btn-mini.success {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.btn-mini.danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.btn-mini.primary {
+  background: var(--quartz-soft);
+  color: var(--quartz);
+}
