@@ -24,17 +24,23 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 20px 24px;
+  padding: 15px 23px;
   border-bottom: 1px solid var(--stone-border);
 }
 
 .modal-header h3 {
-  font-size: 16px;
+  font-size: 18px;
   color: var(--ivory);
+  text-transform: capitalize;
+  align-items: center;
+  text-align: center;
+  flex: 1;
 }
 
 .modal-close {
   background: var(--stone-800);
+  height: 32px;
+  width: 32px;
   border: none;
   color: var(--ash);
   cursor: pointer;

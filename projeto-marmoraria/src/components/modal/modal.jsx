@@ -1,5 +1,4 @@
 import "./modal.css";
-import { FaTimes } from "react-icons/fa";
 
 function Modal({ title, onClose, children }) {
   return (
@@ -7,9 +6,6 @@ function Modal({ title, onClose, children }) {
       <div className="modal-box" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
           <h3>{title}</h3>
-          <button className="modal-close" onClick={onClose} type="button">
-            <FaTimes />
-          </button>
         </div>
         <div className="modal-body">{children}</div>
       </div>
