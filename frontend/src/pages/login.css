@@ -1,0 +1,138 @@
+.login-container {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  background: var(--stone-950);
+}
+
+.login-hero {
+  width: 50%;
+  background-image: linear-gradient(160deg, rgba(10, 11, 15, 0.1) 0%, rgba(10, 11, 15, 0.9) 100%),
+    url("../assets/login2.png");
+  background-size: cover;
+  background-position: left;
+  display: flex;
+  align-items: flex-end;
+  padding: 48px;
+}
+
+.login-hero-content {
+  max-width: 420px;
+}
+
+.login-hero-content h2 {
+  color: var(--ivory);
+  font-size: 32px;
+  font-weight: 800;
+  margin: 16px 0 8px;
+}
+
+.login-hero-content p {
+  color: var(--ash);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.login-form-wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 24px;
+}
+
+.login-form {
+  width: 100%;
+  max-width: 400px;
+}
+
+.login-form h1 {
+  color: var(--ivory);
+  font-size: 34px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.login-subtitle {
+  color: var(--ash);
+  margin-bottom: 28px;
+  font-size: 15px;
+}
+
+.login-form label {
+  display: block;
+  color: var(--ivory);
+  font-size: 14px;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.login-form .form-error {
+  margin-bottom: 18px;
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--stone-850);
+  border: 1px solid var(--stone-border);
+  border-radius: var(--r-md);
+  padding: 0 14px;
+  height: 50px;
+  margin-bottom: 18px;
+  color: var(--ash);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-group:focus-within {
+  border-color: var(--quartz);
+  box-shadow: 0 0 0 3px var(--quartz-soft);
+}
+
+.input-group input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--ivory);
+  font-size: 15px;
+}
+
+.input-group input::placeholder {
+  color: var(--ash-dim);
+}
+
+.toggle-senha {
+  background: none;
+  border: none;
+  color: var(--ash);
+  cursor: pointer;
+  padding: 6px;
+  display: flex;
+}
+
+.toggle-senha:hover {
+  color: var(--ivory);
+}
+
+.login-submit {
+  width: 100%;
+  height: 50px;
+  margin-top: 8px;
+  font-size: 15px;
+}
+
+.login-footer {
+  text-align: center;
+  color: var(--ash-dim);
+  margin-top: 24px;
+  font-size: 13px;
+}
+
+@media (max-width: 860px) {
+  .login-hero {
+    display: none;
+  }
+}
