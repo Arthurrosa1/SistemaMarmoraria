@@ -1,0 +1,16 @@
+# PostgreSQL opcional para desenvolvimento. Depois de subir:
+#   DATABASE_URL=postgresql+psycopg://marmorix:marmorix@localhost:5432/marmorix  (em backend/.env)
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: marmorix
+      POSTGRES_PASSWORD: marmorix
+      POSTGRES_DB: marmorix
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
